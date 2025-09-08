@@ -1,35 +1,131 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./styles/App.css";
+import { useProducts } from "./context/ProductContext";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { products, addProduct, removeProduct } = useProducts();
+
+  // Estado para el nuevo producto
+  const [newProduct, setNewProduct] = useState({
+    name: "",
+    description: "",
+    price: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setNewProduct((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newProduct.name || !newProduct.description || !newProduct.price)
+      return;
+
+    addProduct({
+      id: 0,
+      name: newProduct.name as string,
+      description: newProduct.description as string,
+      price: newProduct.price ? parseFloat(newProduct.price) : 0,
+    });
+
+    setNewProduct({ name: "", description: "", price: "" });
+  };
+
+  const handleDelete = (id: number) => {
+    removeProduct(id);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="App--Container">
+      {/* Crear Producto */}
+      <div className="App--Container-item">
+        <h1>Crear Producto</h1>
+        <form onSubmit={handleSubmit} className="App--Form">
+          <div className="App--Form-item ">
+            <label>Nombre:</label>
+            <input
+              type="text"
+              name="name"
+              value={newProduct.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="App--Form-item ">
+            <label>Descripción:</label>
+            <textarea
+              name="description"
+              value={newProduct.description}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="App--Form-item ">
+            <label>Precio:</label>
+            <input
+              type="number"
+              step="0.01"
+              name="price"
+              value={newProduct.price}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <button type="submit" className="App--Form-button">
+            Agregar Producto
+          </button>
+        </form>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
+
+      {/* Catálogo de Productos */}
+      <div className="App--Container-item">
+        <h1>Catálogo de Productos</h1>
+        <table border={1} cellPadding={8} cellSpacing={0} width={"80%"}>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {products.length === 0 ? (
+              <tr>
+                <td>0</td>
+                <td
+                  colSpan={4}
+                  style={{ textAlign: "center", fontWeight: "bold" }}
+                >
+                  No hay productos disponibles. Crea uno nuevo.
+                </td>
+              </tr>
+            ) : (
+              <>
+                {products.map((product, index) => (
+                  <tr key={index}>
+                    <td>{index + 1}</td>
+                    <td>{product?.name}</td>
+                    <td>{product?.description}</td>
+                    <td>${product?.price}</td>
+                    <td>
+                      <button onClick={() => handleDelete(product.id)}>
+                        Eliminar
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </>
+            )}
+          </tbody>
+        </table>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;

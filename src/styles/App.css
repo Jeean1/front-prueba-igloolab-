@@ -1,0 +1,54 @@
+#root {
+  /* max-width: 1280px;
+  /* margin: 0 auto; */
+  padding: 2rem;
+  text-align: center;
+}
+
+/* APP */
+.App--Container {
+  display: flex;
+  justify-content: space-around;
+}
+
+.App--Container-item {
+  width: 45%;
+  background-color: #fff;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+  min-height: 500px;
+  padding: 1rem;
+}
+
+.App--Form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.App--Form-item {
+  /* style={{ display: "flex", flexDirection: "column", gap: "5px" }} */
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.App--Form-button {
+  background: rgba(0, 128, 0, 0.884);
+  height: 60px;
+  color: #fff;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+label {
+  font-weight: bold;
+  text-align: left;
+}
