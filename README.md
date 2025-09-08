@@ -15,7 +15,6 @@ Frontend básico en **React + TypeScript** usando **Vite**, **Axios** y **Contex
 
 ```bash
 git clone git@github.com:Jeean1/front-prueba-igloolab-.git
-cd front
 ```
 
 2. Instalar dependencias:
